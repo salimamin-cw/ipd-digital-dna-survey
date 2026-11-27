@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discover Your Digital DNA | IPD</title>
+  <meta name="description" content="Answer a few quick questions and discover which digital field might be your thing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #06141f;
+      --bg-mid: #0a2436;
+      --ink: #f4f7fa;
+      --muted: #9bb0c0;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-warm: #fbbf24;
+      --danger: #fb7185;
+      --ok: #34d399;
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --font: "Outfit", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(45, 212, 191, 0.22), transparent 55%),
+        radial-gradient(900px 600px at 95% 5%, rgba(56, 189, 248, 0.18), transparent 50%),
+        radial-gradient(800px 500px at 50% 110%, rgba(251, 191, 36, 0.12), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep), var(--bg-mid) 55%, #071925);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+      opacity: 0.45;
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to { transform: translateY(48px); }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(45, 212, 191, 0); }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .wrap {
+      width: min(880px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: riseIn 0.7s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(105deg, var(--accent), var(--accent-2) 55%, var(--accent-warm));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+
+    .orb {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(45, 212, 191, 0.9), rgba(56, 189, 248, 0.75));
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      box-shadow: var(--shadow);
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: calc(var(--radius) + 6px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      animation: riseIn 0.8s ease 0.1s both;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .section {
+      display: none;
+      animation: riseIn 0.45s ease both;
+    }
+
+    .section.active { display: block; }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .field {
+      margin-bottom: 1.1rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .req { color: var(--accent-warm); }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(45, 212, 191, 0.7);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+      background: rgba(0, 0, 0, 0.38);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option label {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      font-weight: 500;
+    }
+
+    .option label:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      background: rgba(45, 212, 191, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .option input:checked + label {
+      border-color: rgba(45, 212, 191, 0.85);
+      background: rgba(45, 212, 191, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
+    }
+
+    .option .icon {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 0.85rem 1.35rem;
+      font-weight: 650;
+      transition: transform 0.15s, opacity 0.15s, background 0.2s;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #04202a;
+      min-width: 140px;
+      box-shadow: 0 10px 30px rgba(45, 212, 191, 0.25);
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .error {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      font-size: 0.9rem;
+    }
+
+    .error.show { display: block; }
+
+    .result {
+      display: none;
+      text-align: center;
+      animation: riseIn 0.55s ease both;
+    }
+
+    .result.show { display: block; }
+
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .result-emoji {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+      animation: floaty 3.5s ease-in-out infinite;
+    }
+
+    .result h2 {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .result .tag {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--accent-warm);
+      font-weight: 650;
+      font-size: 0.9rem;
+    }
+
+    .result p {
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .saved {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--ok);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 560px) {
+      .nav { flex-direction: column-reverse; }
+      .nav button { width: 100%; }
+      .option label { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" id="hero">
+      <div class="orb" aria-hidden="true">🧬</div>
+      <div class="badge">IPD · Digital DNA</div>
+      <h1>Discover Your <span>Digital DNA</span></h1>
+      <p>Let's see where your interests take you. Answer a few quick questions and find which digital field might be your thing. 🚀</p>
+    </header>
+
+    <main>
+      <form id="surveyForm" class="panel" novalidate>
+        <div class="progress">
+          <span class="progress-label" id="stepLabel">Step 1 of 4</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <!-- Step 1: About you -->
+        <section class="section active" data-step="1">
+          <h2 class="section-title">About you</h2>
+          <p class="section-sub">So we can put a name to your Digital DNA.</p>
+
+          <div class="field">
+            <label class="field-label" for="name">Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">Phone # <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 03XX-XXXXXXX" required />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="age">Age <span class="req">*</span></label>
+            <input id="age" name="age" type="number" min="5" max="100" placeholder="Your age" required />
+          </div>
+        </section>
+
+        <!-- Step 2: Interests -->
+        <section class="section" data-step="2">
+          <h2 class="section-title">If you could create something tomorrow, what would it be?</h2>
+          <p class="section-sub">Pick the one that sparks you most.</p>
+
+          <div class="options" role="radiogroup" aria-label="Create something">
+            <div class="option">
+              <input type="radio" name="q1" id="q1a" value="An AI tool or smart assistant" required />
+              <label for="q1a"><span class="icon">🤖</span> An AI tool or smart assistant</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q1" id="q1b" value="A website, app, or software" />
+              <label for="q1b"><span class="icon">💻</span> A website, app, or software</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q1" id="q1c" value="A cool video or short film" />
+              <label for="q1c"><span class="icon">🎥</span> A cool video or short film</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q1" id="q1d" value="Amazing photographs" />
+              <label for="q1d"><span class="icon">📸</span> Amazing photographs</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q1" id="q1e" value="Creative designs or digital content" />
+              <label for="q1e"><span class="icon">🎨</span> Creative designs or digital content</label>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 1.75rem;">Which activity sounds most exciting to you?</h2>
+          <p class="section-sub">Go with your gut.</p>
+
+          <div class="options" role="radiogroup" aria-label="Exciting activity">
+            <div class="option">
+              <input type="radio" name="q2" id="q2a" value="Making AI do something amazing" required />
+              <label for="q2a"><span class="icon">⚡</span> Making AI do something amazing</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q2" id="q2b" value="Solving problems with technology" />
+              <label for="q2b"><span class="icon">🧩</span> Solving problems with technology</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q2" id="q2c" value="Capturing moments through photography" />
+              <label for="q2c"><span class="icon">📷</span> Capturing moments through photography</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q2" id="q2d" value="Creating videos, reels, or stories" />
+              <label for="q2d"><span class="icon">🎬</span> Creating videos, reels, or stories</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q2" id="q2e" value="Designing something creative" />
+              <label for="q2e"><span class="icon">✨</span> Designing something creative</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Skills & IPD -->
+        <section class="section" data-step="3">
+          <h2 class="section-title">What's your current skill level?</h2>
+          <p class="section-sub">Be honest — beginners welcome.</p>
+
+          <div class="options" role="radiogroup" aria-label="Skill level">
+            <div class="option">
+              <input type="radio" name="q3" id="q3a" value="Curious beginner" required />
+              <label for="q3a"><span class="icon">🌱</span> Curious beginner</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q3" id="q3b" value="I've tried a few things" />
+              <label for="q3b"><span class="icon">📚</span> I've tried a few things</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q3" id="q3c" value="I have some experience" />
+              <label for="q3c"><span class="icon">💪</span> I have some experience</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q3" id="q3d" value="I already have skills I'd love to share" />
+              <label for="q3d"><span class="icon">🚀</span> I already have skills I'd love to share</label>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 1.75rem;">If IPD offered you a fun activity, what would you choose?</h2>
+          <p class="section-sub">This helps us plan what to run next.</p>
+
+          <div class="options" role="radiogroup" aria-label="IPD activity">
+            <div class="option">
+              <input type="radio" name="q4" id="q4a" value="AI Challenge / AI Workshop" required />
+              <label for="q4a"><span class="icon">🤖</span> AI Challenge / AI Workshop</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q4" id="q4b" value="Coding or Tech Project" />
+              <label for="q4b"><span class="icon">💻</span> Coding or Tech Project</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q4" id="q4c" value="Photography Challenge" />
+              <label for="q4c"><span class="icon">📸</span> Photography Challenge</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q4" id="q4d" value="Video / Reel Creation Challenge" />
+              <label for="q4d"><span class="icon">🎬</span> Video / Reel Creation Challenge</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q4" id="q4e" value="Creative Design Challenge" />
+              <label for="q4e"><span class="icon">🎨</span> Creative Design Challenge</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Ideas -->
+        <section class="section" data-step="4">
+          <h2 class="section-title">What would you love AI to help you do?</h2>
+          <p class="section-sub">One sentence is enough.</p>
+
+          <div class="field">
+            <label class="field-label" for="q5">Your AI idea <span class="req">*</span></label>
+            <textarea id="q5" name="q5" placeholder="e.g. Help me plan study schedules and revise smarter…" required></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="q6">One idea you would love to see at IPD? 💡</label>
+            <textarea id="q6" name="q6" placeholder="Optional — workshops, clubs, events, anything…"></textarea>
+            <p class="hint">Optional</p>
+          </div>
+        </section>
+
+        <div class="error" id="formError" role="alert"></div>
+
+        <div class="nav">
+          <button type="button" class="btn-secondary" id="prevBtn" hidden>Back</button>
+          <button type="button" class="btn-primary" id="nextBtn">Continue</button>
+          <button type="submit" class="btn-primary" id="submitBtn" hidden>Reveal my Digital DNA</button>
+        </div>
+      </form>
+
+      <div class="result" id="result">
+        <div class="result-card">
+          <div class="result-emoji" id="resultEmoji">🧬</div>
+          <div class="saved" id="saveStatus">✓ Response recorded</div>
+          <div class="tag" id="resultTag">Your match</div>
+          <h2 id="resultTitle">AI Explorer</h2>
+          <p id="resultCopy">You’re wired for intelligent tools and experiments.</p>
+          <button type="button" class="btn-primary" id="againBtn">Submit another response</button>
+        </div>
+        <p class="footer-note">IPD · Discover Your Digital DNA</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * NEXT STEP: paste your Google Apps Script Web App URL here.
+     * Leave empty for now — responses are validated locally and shown in the result screen.
+     */
+    var SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwgpJvmSPDdUJDZ8Fnl-xaLfWgaCFjGzVZMs4DVnr68djBHier95ryGRChArvAsp3mS/exec";
+
+    var TOTAL_STEPS = 4;
+    var currentStep = 1;
+
+    var form = document.getElementById("surveyForm");
+    var sections = form.querySelectorAll(".section");
+    var prevBtn = document.getElementById("prevBtn");
+    var nextBtn = document.getElementById("nextBtn");
+    var submitBtn = document.getElementById("submitBtn");
+    var progressBar = document.getElementById("progressBar");
+    var stepLabel = document.getElementById("stepLabel");
+    var formError = document.getElementById("formError");
+    var result = document.getElementById("result");
+    var hero = document.getElementById("hero");
+
+    var dnaProfiles = {
+      ai: {
+        tag: "AI Explorer",
+        emoji: "🤖",
+        title: "Your Digital DNA: AI Explorer",
+        copy: "You light up around intelligent tools and smart experiments. An AI workshop or challenge at IPD would be right up your street."
+      },
+      tech: {
+        tag: "Tech Builder",
+        emoji: "💻",
+        title: "Your Digital DNA: Tech Builder",
+        copy: "You like solving problems with technology. Coding projects and hands-on builds are where you’ll thrive."
+      },
+      photo: {
+        tag: "Visual Catcher",
+        emoji: "📸",
+        title: "Your Digital DNA: Visual Catcher",
+        copy: "You see stories in moments. A photography challenge would let your eye for detail shine."
+      },
+      video: {
+        tag: "Story Maker",
+        emoji: "🎬",
+        title: "Your Digital DNA: Story Maker",
+        copy: "You think in scenes and stories. Video and reel challenges are your playground."
+      },
+      design: {
+        tag: "Creative Spark",
+        emoji: "🎨",
+        title: "Your Digital DNA: Creative Spark",
+        copy: "You’re drawn to making things look and feel special. Creative design challenges will feel like home."
+      }
+    };
+
+    function showStep(step) {
+      currentStep = step;
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.toggle("active", Number(sections[i].getAttribute("data-step")) === step);
+      }
+      prevBtn.hidden = step === 1;
+      nextBtn.hidden = step === TOTAL_STEPS;
+      submitBtn.hidden = step !== TOTAL_STEPS;
+      stepLabel.textContent = "Step " + step + " of " + TOTAL_STEPS;
+      progressBar.style.width = Math.round((step / TOTAL_STEPS) * 100) + "%";
+      hideError();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideError() {
+      formError.classList.remove("show");
+      formError.textContent = "";
+    }
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.add("show");
+    }
+
+    function validateStep(step) {
+      hideError();
+      if (step === 1) {
+        var name = document.getElementById("name").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var age = document.getElementById("age").value;
+        if (!name) { showError("Please enter your name."); return false; }
+        if (!phone) { showError("Please enter your phone number."); return false; }
+        if (!age || Number(age) < 5 || Number(age) > 100) {
+          showError("Please enter a valid age.");
+          return false;
+        }
+        return true;
+      }
+      if (step === 2) {
+        if (!form.querySelector('input[name="q1"]:checked')) {
+          showError("Please choose what you’d create tomorrow.");
+          return false;
+        }
+        if (!form.querySelector('input[name="q2"]:checked')) {
+          showError("Please choose the activity that sounds most exciting.");
+          return false;
+        }
+        return true;
+      }
+      if (step === 3) {
+        if (!form.querySelector('input[name="q3"]:checked')) {
+          showError("Please select your skill level.");
+          return false;
+        }
+        if (!form.querySelector('input[name="q4"]:checked')) {
+          showError("Please choose an IPD activity.");
+          return false;
+        }
+        return true;
+      }
+      if (step === 4) {
+        var q5 = document.getElementById("q5").value.trim();
+        if (!q5) {
+          showError("Tell us one thing you’d love AI to help with.");
+          return false;
+        }
+        return true;
+      }
+      return true;
+    }
+
+    function scoreDna(data) {
+      var scores = { ai: 0, tech: 0, photo: 0, video: 0, design: 0 };
+      var map1 = {
+        "An AI tool or smart assistant": "ai",
+        "A website, app, or software": "tech",
+        "A cool video or short film": "video",
+        "Amazing photographs": "photo",
+        "Creative designs or digital content": "design"
+      };
+      var map2 = {
+        "Making AI do something amazing": "ai",
+        "Solving problems with technology": "tech",
+        "Capturing moments through photography": "photo",
+        "Creating videos, reels, or stories": "video",
+        "Designing something creative": "design"
+      };
+      var map4 = {
+        "AI Challenge / AI Workshop": "ai",
+        "Coding or Tech Project": "tech",
+        "Photography Challenge": "photo",
+        "Video / Reel Creation Challenge": "video",
+        "Creative Design Challenge": "design"
+      };
+      if (map1[data.q1]) scores[map1[data.q1]] += 2;
+      if (map2[data.q2]) scores[map2[data.q2]] += 2;
+      if (map4[data.q4]) scores[map4[data.q4]] += 3;
+
+      var best = "ai";
+      var bestScore = -1;
+      for (var key in scores) {
+        if (scores[key] > bestScore) {
+          bestScore = scores[key];
+          best = key;
+        }
+      }
+      return dnaProfiles[best];
+    }
+
+    function collectData() {
+      return {
+        timestamp: new Date().toISOString(),
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        age: document.getElementById("age").value,
+        q1: form.querySelector('input[name="q1"]:checked').value,
+        q2: form.querySelector('input[name="q2"]:checked').value,
+        q3: form.querySelector('input[name="q3"]:checked').value,
+        q4: form.querySelector('input[name="q4"]:checked').value,
+        q5: document.getElementById("q5").value.trim(),
+        q6: document.getElementById("q6").value.trim(),
+        dna: ""
+      };
+    }
+
+    function showResult(profile, savedRemote) {
+      form.style.display = "none";
+      hero.style.display = "none";
+      result.classList.add("show");
+      document.getElementById("resultEmoji").textContent = profile.emoji;
+      document.getElementById("resultTag").textContent = profile.tag;
+      document.getElementById("resultTitle").textContent = profile.title;
+      document.getElementById("resultCopy").textContent = profile.copy;
+      document.getElementById("saveStatus").textContent = savedRemote
+        ? "✓ Saved to Google Sheet"
+        : "✓ Response ready (Sheet link not connected yet)";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function sendToSheet(payload) {
+      if (!SHEETS_WEB_APP_URL) {
+        return Promise.resolve({ ok: false, skipped: true });
+      }
+      return fetch(SHEETS_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function () {
+        return { ok: true };
+      }).catch(function () {
+        return { ok: false };
+      });
+    }
+
+    prevBtn.addEventListener("click", function () {
+      if (currentStep > 1) showStep(currentStep - 1);
+    });
+
+    nextBtn.addEventListener("click", function () {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < TOTAL_STEPS) showStep(currentStep + 1);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validateStep(4)) return;
+
+      var data = collectData();
+      var profile = scoreDna(data);
+      data.dna = profile.tag;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+
+      sendToSheet(data).then(function (res) {
+        showResult(profile, !!(res && res.ok && !res.skipped));
+      }).finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Reveal my Digital DNA";
+      });
+    });
+
+    document.getElementById("againBtn").addEventListener("click", function () {
+      form.reset();
+      result.classList.remove("show");
+      form.style.display = "block";
+      hero.style.display = "block";
+      showStep(1);
+    });
+
+    showStep(1);
+  </script>
+</body>
+</html>
