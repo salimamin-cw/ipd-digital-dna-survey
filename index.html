@@ -105,6 +105,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      border: 1px solid var(--card-border);
       padding: 0.4rem 0.9rem;
       border-radius: 999px;
       background: rgba(45, 212, 191, 0.12);
@@ -482,53 +483,53 @@
         <!-- Step 2: Interests -->
         <section class="section" data-step="2">
           <h2 class="section-title">If you could create something tomorrow, what would it be?</h2>
-          <p class="section-sub">Pick the one that sparks you most.</p>
+          <p class="section-sub">Select all that apply — e.g. AI and video.</p>
 
-          <div class="options" role="radiogroup" aria-label="Create something">
+          <div class="options" role="group" aria-label="Create something">
             <div class="option">
-              <input type="radio" name="q1" id="q1a" value="An AI tool or smart assistant" required />
+              <input type="checkbox" name="q1" id="q1a" value="An AI tool or smart assistant" />
               <label for="q1a"><span class="icon">🤖</span> An AI tool or smart assistant</label>
             </div>
             <div class="option">
-              <input type="radio" name="q1" id="q1b" value="A website, app, or software" />
+              <input type="checkbox" name="q1" id="q1b" value="A website, app, or software" />
               <label for="q1b"><span class="icon">💻</span> A website, app, or software</label>
             </div>
             <div class="option">
-              <input type="radio" name="q1" id="q1c" value="A cool video or short film" />
+              <input type="checkbox" name="q1" id="q1c" value="A cool video or short film" />
               <label for="q1c"><span class="icon">🎥</span> A cool video or short film</label>
             </div>
             <div class="option">
-              <input type="radio" name="q1" id="q1d" value="Amazing photographs" />
+              <input type="checkbox" name="q1" id="q1d" value="Amazing photographs" />
               <label for="q1d"><span class="icon">📸</span> Amazing photographs</label>
             </div>
             <div class="option">
-              <input type="radio" name="q1" id="q1e" value="Creative designs or digital content" />
+              <input type="checkbox" name="q1" id="q1e" value="Creative designs or digital content" />
               <label for="q1e"><span class="icon">🎨</span> Creative designs or digital content</label>
             </div>
           </div>
 
           <h2 class="section-title" style="margin-top: 1.75rem;">Which activity sounds most exciting to you?</h2>
-          <p class="section-sub">Go with your gut.</p>
+          <p class="section-sub">Select all that apply.</p>
 
-          <div class="options" role="radiogroup" aria-label="Exciting activity">
+          <div class="options" role="group" aria-label="Exciting activity">
             <div class="option">
-              <input type="radio" name="q2" id="q2a" value="Making AI do something amazing" required />
+              <input type="checkbox" name="q2" id="q2a" value="Making AI do something amazing" />
               <label for="q2a"><span class="icon">⚡</span> Making AI do something amazing</label>
             </div>
             <div class="option">
-              <input type="radio" name="q2" id="q2b" value="Solving problems with technology" />
+              <input type="checkbox" name="q2" id="q2b" value="Solving problems with technology" />
               <label for="q2b"><span class="icon">🧩</span> Solving problems with technology</label>
             </div>
             <div class="option">
-              <input type="radio" name="q2" id="q2c" value="Capturing moments through photography" />
+              <input type="checkbox" name="q2" id="q2c" value="Capturing moments through photography" />
               <label for="q2c"><span class="icon">📷</span> Capturing moments through photography</label>
             </div>
             <div class="option">
-              <input type="radio" name="q2" id="q2d" value="Creating videos, reels, or stories" />
+              <input type="checkbox" name="q2" id="q2d" value="Creating videos, reels, or stories" />
               <label for="q2d"><span class="icon">🎬</span> Creating videos, reels, or stories</label>
             </div>
             <div class="option">
-              <input type="radio" name="q2" id="q2e" value="Designing something creative" />
+              <input type="checkbox" name="q2" id="q2e" value="Designing something creative" />
               <label for="q2e"><span class="icon">✨</span> Designing something creative</label>
             </div>
           </div>
@@ -559,27 +560,27 @@
           </div>
 
           <h2 class="section-title" style="margin-top: 1.75rem;">If IPD offered you a fun activity, what would you choose?</h2>
-          <p class="section-sub">This helps us plan what to run next.</p>
+          <p class="section-sub">Select all that apply — this helps us plan what to run next.</p>
 
-          <div class="options" role="radiogroup" aria-label="IPD activity">
+          <div class="options" role="group" aria-label="IPD activity">
             <div class="option">
-              <input type="radio" name="q4" id="q4a" value="AI Challenge / AI Workshop" required />
+              <input type="checkbox" name="q4" id="q4a" value="AI Challenge / AI Workshop" />
               <label for="q4a"><span class="icon">🤖</span> AI Challenge / AI Workshop</label>
             </div>
             <div class="option">
-              <input type="radio" name="q4" id="q4b" value="Coding or Tech Project" />
+              <input type="checkbox" name="q4" id="q4b" value="Coding or Tech Project" />
               <label for="q4b"><span class="icon">💻</span> Coding or Tech Project</label>
             </div>
             <div class="option">
-              <input type="radio" name="q4" id="q4c" value="Photography Challenge" />
+              <input type="checkbox" name="q4" id="q4c" value="Photography Challenge" />
               <label for="q4c"><span class="icon">📸</span> Photography Challenge</label>
             </div>
             <div class="option">
-              <input type="radio" name="q4" id="q4d" value="Video / Reel Creation Challenge" />
+              <input type="checkbox" name="q4" id="q4d" value="Video / Reel Creation Challenge" />
               <label for="q4d"><span class="icon">🎬</span> Video / Reel Creation Challenge</label>
             </div>
             <div class="option">
-              <input type="radio" name="q4" id="q4e" value="Creative Design Challenge" />
+              <input type="checkbox" name="q4" id="q4e" value="Creative Design Challenge" />
               <label for="q4e"><span class="icon">🎨</span> Creative Design Challenge</label>
             </div>
           </div>
@@ -703,6 +704,15 @@
       formError.classList.add("show");
     }
 
+    function getCheckedValues(name) {
+      var nodes = form.querySelectorAll('input[name="' + name + '"]:checked');
+      var values = [];
+      for (var i = 0; i < nodes.length; i++) {
+        values.push(nodes[i].value);
+      }
+      return values;
+    }
+
     function validateStep(step) {
       hideError();
       if (step === 1) {
@@ -718,12 +728,12 @@
         return true;
       }
       if (step === 2) {
-        if (!form.querySelector('input[name="q1"]:checked')) {
-          showError("Please choose what you’d create tomorrow.");
+        if (!getCheckedValues("q1").length) {
+          showError("Please select at least one thing you’d create.");
           return false;
         }
-        if (!form.querySelector('input[name="q2"]:checked')) {
-          showError("Please choose the activity that sounds most exciting.");
+        if (!getCheckedValues("q2").length) {
+          showError("Please select at least one exciting activity.");
           return false;
         }
         return true;
@@ -733,8 +743,8 @@
           showError("Please select your skill level.");
           return false;
         }
-        if (!form.querySelector('input[name="q4"]:checked')) {
-          showError("Please choose an IPD activity.");
+        if (!getCheckedValues("q4").length) {
+          showError("Please select at least one IPD activity.");
           return false;
         }
         return true;
@@ -748,6 +758,12 @@
         return true;
       }
       return true;
+    }
+
+    function splitAnswers(value) {
+      if (!value) return [];
+      if (Object.prototype.toString.call(value) === "[object Array]") return value;
+      return String(value).split(" | ");
     }
 
     function scoreDna(data) {
@@ -773,19 +789,42 @@
         "Video / Reel Creation Challenge": "video",
         "Creative Design Challenge": "design"
       };
-      if (map1[data.q1]) scores[map1[data.q1]] += 2;
-      if (map2[data.q2]) scores[map2[data.q2]] += 2;
-      if (map4[data.q4]) scores[map4[data.q4]] += 3;
 
-      var best = "ai";
-      var bestScore = -1;
-      for (var key in scores) {
-        if (scores[key] > bestScore) {
-          bestScore = scores[key];
-          best = key;
-        }
+      var q1s = splitAnswers(data.q1);
+      var q2s = splitAnswers(data.q2);
+      var q4s = splitAnswers(data.q4);
+      var i;
+      for (i = 0; i < q1s.length; i++) {
+        if (map1[q1s[i]]) scores[map1[q1s[i]]] += 2;
       }
-      return dnaProfiles[best];
+      for (i = 0; i < q2s.length; i++) {
+        if (map2[q2s[i]]) scores[map2[q2s[i]]] += 2;
+      }
+      for (i = 0; i < q4s.length; i++) {
+        if (map4[q4s[i]]) scores[map4[q4s[i]]] += 3;
+      }
+
+      var ranked = [];
+      for (var key in scores) {
+        ranked.push({ key: key, score: scores[key] });
+      }
+      ranked.sort(function (a, b) { return b.score - a.score; });
+
+      var top = ranked[0];
+      var second = ranked[1];
+      var primary = dnaProfiles[top.key];
+
+      if (second && second.score > 0 && second.score >= top.score - 2) {
+        var secondary = dnaProfiles[second.key];
+        return {
+          tag: primary.tag + " + " + secondary.tag,
+          emoji: primary.emoji + secondary.emoji,
+          title: "Your Digital DNA: " + primary.tag + " + " + secondary.tag,
+          copy: "You’re drawn to more than one path — " + primary.tag.toLowerCase() + " and " + secondary.tag.toLowerCase() + ". Great mix for IPD activities."
+        };
+      }
+
+      return primary;
     }
 
     function collectData() {
@@ -794,10 +833,10 @@
         name: document.getElementById("name").value.trim(),
         phone: document.getElementById("phone").value.trim(),
         age: document.getElementById("age").value,
-        q1: form.querySelector('input[name="q1"]:checked').value,
-        q2: form.querySelector('input[name="q2"]:checked').value,
+        q1: getCheckedValues("q1").join(" | "),
+        q2: getCheckedValues("q2").join(" | "),
         q3: form.querySelector('input[name="q3"]:checked').value,
-        q4: form.querySelector('input[name="q4"]:checked').value,
+        q4: getCheckedValues("q4").join(" | "),
         q5: document.getElementById("q5").value.trim(),
         q6: document.getElementById("q6").value.trim(),
         dna: ""
